@@ -1,11 +1,13 @@
 package com.example.obstaclegame.utilities
 
 import android.content.Context
+import android.media.MediaPlayer
 import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
 import android.widget.Toast
+import com.example.obstaclegame.R
 
 class SignalManager private constructor(context: Context) {
     private val context: Context = context.applicationContext
@@ -36,6 +38,12 @@ class SignalManager private constructor(context: Context) {
         Toast
             .makeText(context, text, duration.length)
             .show()
+    }
+
+    fun playCrash() {
+        val player = MediaPlayer.create(context, R.raw.crash)
+        player.setOnCompletionListener { it.release() }
+        player.start()
     }
 
     fun vibrate() {

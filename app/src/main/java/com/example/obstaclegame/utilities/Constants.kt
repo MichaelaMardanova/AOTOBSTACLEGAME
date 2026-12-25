@@ -6,7 +6,6 @@ object Constants {
     }
 
     object Timer {
-        const val GAME_TICK: Long = 1_000L
         const val SLOW_TICK: Long = 1_000L
         const val FAST_TICK: Long = 500L
     }

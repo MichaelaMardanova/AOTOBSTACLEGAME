@@ -42,6 +42,7 @@ class MainActivity : AppCompatActivity() {
             if (gameManager.moveTitansDown()) {
                 SignalManager.getInstance().toast(getString(R.string.titan_hit), SignalManager.ToastLength.SHORT)
                 SignalManager.getInstance().vibrate()
+                SignalManager.getInstance().playCrash()
             }
             refreshUI()
             if (gameManager.isGameOver) {
