@@ -26,6 +26,8 @@ class TiltDetector(context: Context, private val tiltCallback: TiltCallback) : S
     }
 
     override fun onSensorChanged(event: SensorEvent) {
+        checkSpeed(event.values[1])
+
         // The sensor reports many times a second, so we wait a little between moves
         val now = SystemClock.elapsedRealtime()
         if (now - lastMoveTime < Constants.Tilt.MOVE_DELAY)
@@ -40,6 +42,16 @@ class TiltDetector(context: Context, private val tiltCallback: TiltCallback) : S
             lastMoveTime = now
             tiltCallback.tiltRight()
         }
+    }
+
+    // y is small when the phone lies flat (top leaning away), and close to 9.8 when it stands upright
+    private fun checkSpeed(y: Float) {
+        val tick = when {
+            y < Constants.Tilt.FORWARD_Y -> Constants.Timer.FAST_TICK
+            y > Constants.Tilt.BACK_Y -> Constants.Timer.VERY_SLOW_TICK
+            else -> Constants.Timer.SLOW_TICK
+        }
+        tiltCallback.speedChanged(tick)
     }
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {

@@ -23,6 +23,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var gameManager: GameManager
 
     private var gameMode: GameMode = GameMode.SLOW
+    private var currentTick: Long = Constants.Timer.SLOW_TICK
 
     private lateinit var tiltDetector: TiltDetector
     private lateinit var main_FAB_left: FloatingActionButton
@@ -55,7 +56,7 @@ class MainActivity : AppCompatActivity() {
                 )
                 finish()
             } else {
-                handler.postDelayed(this, gameMode.tick)
+                handler.postDelayed(this, currentTick)
             }        }
     }
 
@@ -70,6 +71,7 @@ class MainActivity : AppCompatActivity() {
         }
         val modeName = intent.getStringExtra(Constants.Extras.GAME_MODE) ?: GameMode.SLOW.name
         gameMode = GameMode.valueOf(modeName)
+        currentTick = gameMode.tick
         findViews()
         gameManager = GameManager(
             main_IMG_eren.size,
@@ -82,7 +84,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
-        handler.postDelayed(gameLoop, gameMode.tick)
+        handler.postDelayed(gameLoop, currentTick)
         if (gameMode == GameMode.SENSORS)
             tiltDetector.start()
     }
@@ -192,6 +194,10 @@ class MainActivity : AppCompatActivity() {
             override fun tiltRight() {
                 gameManager.moveRight()
                 refreshUI()
+            }
+
+            override fun speedChanged(tick: Long) {
+                currentTick = tick
             }
         })
         if (gameMode == GameMode.SENSORS) {
