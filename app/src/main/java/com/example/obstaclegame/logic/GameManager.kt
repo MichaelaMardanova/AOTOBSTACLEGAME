@@ -1,6 +1,7 @@
 package com.example.obstaclegame.logic
 
 import com.example.obstaclegame.model.CellType
+import com.example.obstaclegame.utilities.Constants
 import kotlin.random.Random
 
 class GameManager(
@@ -20,6 +21,12 @@ class GameManager(
 
     var distance: Int = 0
         private set
+
+    val score: Int
+        get() = distance + blades * Constants.Game.BLADE_POINTS
+
+    val isGameOver: Boolean
+        get() = crashes == lifeCount
     fun moveLeft() {
         if (erenLane > 0)
             erenLane--
@@ -36,8 +43,6 @@ class GameManager(
         val crashed = board[rows - 1][erenLane] == CellType.TITAN
         if (crashed) {
             crashes++
-            if (crashes == lifeCount)
-                crashes = 0
         }
         if (board[rows - 1][erenLane] == CellType.BLADE)
             blades++

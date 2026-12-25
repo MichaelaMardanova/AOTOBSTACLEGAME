@@ -4,4 +4,5 @@
     <string name="right">Move right</string>
     <string name="titan_hit">👹 Titan got you!</string>
     <string name="distance">%1$d m</string>
+    <string name="game_over">Game over! Score: %1$d</string>
 </resources>

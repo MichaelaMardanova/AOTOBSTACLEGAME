@@ -41,8 +41,15 @@ class MainActivity : AppCompatActivity() {
                 SignalManager.getInstance().vibrate()
             }
             refreshUI()
-            handler.postDelayed(this, Constants.Timer.GAME_TICK)
-        }
+            if (gameManager.isGameOver) {
+                SignalManager.getInstance().toast(
+                    getString(R.string.game_over, gameManager.score),
+                    SignalManager.ToastLength.LONG
+                )
+                finish()
+            } else {
+                handler.postDelayed(this, Constants.Timer.GAME_TICK)
+            }        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
