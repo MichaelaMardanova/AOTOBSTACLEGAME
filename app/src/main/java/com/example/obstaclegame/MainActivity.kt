@@ -73,33 +73,66 @@ class MainActivity : AppCompatActivity() {
         main_IMG_eren = arrayOf(
             findViewById(R.id.main_IMG_eren_0),
             findViewById(R.id.main_IMG_eren_1),
-            findViewById(R.id.main_IMG_eren_2)
+            findViewById(R.id.main_IMG_eren_2),
+            findViewById(R.id.main_IMG_eren_3),
+            findViewById(R.id.main_IMG_eren_4)
         )
         main_IMG_titans = arrayOf(
             arrayOf(
                 findViewById(R.id.main_IMG_titan_0_0),
                 findViewById(R.id.main_IMG_titan_0_1),
-                findViewById(R.id.main_IMG_titan_0_2)
+                findViewById(R.id.main_IMG_titan_0_2),
+                findViewById(R.id.main_IMG_titan_0_3),
+                findViewById(R.id.main_IMG_titan_0_4)
             ),
             arrayOf(
                 findViewById(R.id.main_IMG_titan_1_0),
                 findViewById(R.id.main_IMG_titan_1_1),
-                findViewById(R.id.main_IMG_titan_1_2)
+                findViewById(R.id.main_IMG_titan_1_2),
+                findViewById(R.id.main_IMG_titan_1_3),
+                findViewById(R.id.main_IMG_titan_1_4)
             ),
             arrayOf(
                 findViewById(R.id.main_IMG_titan_2_0),
                 findViewById(R.id.main_IMG_titan_2_1),
-                findViewById(R.id.main_IMG_titan_2_2)
+                findViewById(R.id.main_IMG_titan_2_2),
+                findViewById(R.id.main_IMG_titan_2_3),
+                findViewById(R.id.main_IMG_titan_2_4)
             ),
             arrayOf(
                 findViewById(R.id.main_IMG_titan_3_0),
                 findViewById(R.id.main_IMG_titan_3_1),
-                findViewById(R.id.main_IMG_titan_3_2)
+                findViewById(R.id.main_IMG_titan_3_2),
+                findViewById(R.id.main_IMG_titan_3_3),
+                findViewById(R.id.main_IMG_titan_3_4)
             ),
             arrayOf(
                 findViewById(R.id.main_IMG_titan_4_0),
                 findViewById(R.id.main_IMG_titan_4_1),
-                findViewById(R.id.main_IMG_titan_4_2)
+                findViewById(R.id.main_IMG_titan_4_2),
+                findViewById(R.id.main_IMG_titan_4_3),
+                findViewById(R.id.main_IMG_titan_4_4)
+            ),
+            arrayOf(
+                findViewById(R.id.main_IMG_titan_5_0),
+                findViewById(R.id.main_IMG_titan_5_1),
+                findViewById(R.id.main_IMG_titan_5_2),
+                findViewById(R.id.main_IMG_titan_5_3),
+                findViewById(R.id.main_IMG_titan_5_4)
+            ),
+            arrayOf(
+                findViewById(R.id.main_IMG_titan_6_0),
+                findViewById(R.id.main_IMG_titan_6_1),
+                findViewById(R.id.main_IMG_titan_6_2),
+                findViewById(R.id.main_IMG_titan_6_3),
+                findViewById(R.id.main_IMG_titan_6_4)
+            ),
+            arrayOf(
+                findViewById(R.id.main_IMG_titan_7_0),
+                findViewById(R.id.main_IMG_titan_7_1),
+                findViewById(R.id.main_IMG_titan_7_2),
+                findViewById(R.id.main_IMG_titan_7_3),
+                findViewById(R.id.main_IMG_titan_7_4)
             )
         )
         main_IMG_hearts = arrayOf(

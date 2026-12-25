@@ -63,7 +63,7 @@
         app:srcCompat="@drawable/arrow_right"
         app:tint="@color/white" />
 
-    <!-- ===== The road: a grid of rows, each row has 3 lanes =====
+    <!-- ===== The road: a grid of rows, each row has 5 lanes =====
          Every cell is an image that we show / hide from the code.
          Obstacles start "invisible"; tools:visibility only affects
          the Android Studio preview, so we can see them while designing. -->
@@ -108,6 +108,24 @@
                 android:padding="@dimen/cell_padding"
                 android:visibility="invisible"
                 app:srcCompat="@drawable/titan" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_titan_0_3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/titan" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_titan_0_4"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/titan" />
         </androidx.appcompat.widget.LinearLayoutCompat>
 
         <!-- Row 1 -->
@@ -136,6 +154,24 @@
 
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/main_IMG_titan_1_2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/titan" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_titan_1_3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/titan" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_titan_1_4"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
@@ -176,6 +212,24 @@
                 android:padding="@dimen/cell_padding"
                 android:visibility="invisible"
                 app:srcCompat="@drawable/titan" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_titan_2_3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/titan" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_titan_2_4"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/titan" />
         </androidx.appcompat.widget.LinearLayoutCompat>
 
         <!-- Row 3 -->
@@ -204,6 +258,24 @@
 
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/main_IMG_titan_3_2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/titan" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_titan_3_3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/titan" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_titan_3_4"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
@@ -244,6 +316,180 @@
                 android:padding="@dimen/cell_padding"
                 android:visibility="invisible"
                 app:srcCompat="@drawable/titan" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_titan_4_3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/titan" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_titan_4_4"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/titan" />
+        </androidx.appcompat.widget.LinearLayoutCompat>
+
+        <!-- Row 5 -->
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_titan_5_0"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/titan" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_titan_5_1"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/titan" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_titan_5_2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/titan" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_titan_5_3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/titan" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_titan_5_4"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/titan" />
+        </androidx.appcompat.widget.LinearLayoutCompat>
+
+        <!-- Row 6 -->
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_titan_6_0"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/titan" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_titan_6_1"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/titan" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_titan_6_2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/titan" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_titan_6_3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/titan" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_titan_6_4"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/titan" />
+        </androidx.appcompat.widget.LinearLayoutCompat>
+
+        <!-- Row 7 -->
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_titan_7_0"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/titan" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_titan_7_1"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/titan" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_titan_7_2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/titan" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_titan_7_3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/titan" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_titan_7_4"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/titan" />
         </androidx.appcompat.widget.LinearLayoutCompat>
 
         <!-- Eren row (bottom): only the middle eren is visible at the start -->
@@ -267,10 +513,28 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
                 app:srcCompat="@drawable/eren" />
 
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/main_IMG_eren_2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                app:srcCompat="@drawable/eren" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_eren_3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/eren" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_eren_4"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"

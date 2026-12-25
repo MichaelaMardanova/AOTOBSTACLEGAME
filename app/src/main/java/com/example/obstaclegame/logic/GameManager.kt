@@ -3,8 +3,8 @@ package com.example.obstaclegame.logic
 import kotlin.random.Random
 
 class GameManager(
-    private val lanes: Int = 3,
-    private val rows: Int = 5,
+    private val lanes: Int = 5,
+    private val rows: Int = 8,
     private val lifeCount: Int = 3
 ) {
     var erenLane: Int = lanes / 2
