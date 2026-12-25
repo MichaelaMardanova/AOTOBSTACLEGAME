@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A blade that Eren collects (the "coin" of this game) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <group
+        android:pivotX="12"
+        android:pivotY="12"
+        android:rotation="40">
+
+        <path
+            android:fillColor="#546E7A"
+            android:pathData="M10.4,2.2l3.2,-2.6v16.4h-3.2z" />
+
+        <path
+            android:fillColor="#CFD8DC"
+            android:pathData="M10.8,2.5l2.4,-2v16.1h-2.4z" />
+
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M12.3,1.3l0.9,-0.8v16.1h-0.9z" />
+
+        <path
+            android:fillColor="#546E7A"
+            android:pathData="M10.8,5.6l2.4,-1.6v0.5l-2.4,1.6z M10.8,8.6l2.4,-1.6v0.5l-2.4,1.6z M10.8,11.6l2.4,-1.6v0.5l-2.4,1.6z M10.8,14.6l2.4,-1.6v0.5l-2.4,1.6z" />
+
+        <path
+            android:fillColor="#37474F"
+            android:pathData="M9,15.8h6v1.9h-6z" />
+
+        <path
+            android:fillColor="#90A4AE"
+            android:pathData="M9.6,16.3h4.8v0.6h-4.8z" />
+
+        <path
+            android:fillColor="#5D4037"
+            android:pathData="M10.3,17.7h3.4v5.8h-3.4z" />
+
+        <path
+            android:fillColor="#A1887F"
+            android:pathData="M10.3,18.7h3.4v0.6h-3.4z M10.3,20.2h3.4v0.6h-3.4z M10.3,21.7h3.4v0.6h-3.4z" />
+
+        <path
+            android:fillColor="#37474F"
+            android:pathData="M13.7,18.2h1.5v2.8h-0.7v-2.1h-0.8z" />
+
+        <path
+            android:fillColor="#37474F"
+            android:pathData="M9.9,23.3h4.2v1h-4.2z" />
+    </group>
+</vector>
