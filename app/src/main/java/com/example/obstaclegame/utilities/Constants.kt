@@ -10,6 +10,11 @@ object Constants {
         const val FAST_TICK: Long = 500L
     }
 
+    object Tilt {
+        const val THRESHOLD: Float = 2.5f
+        const val MOVE_DELAY: Long = 350L
+    }
+
     object Extras {
         const val GAME_MODE: String = "GAME_MODE"
     }

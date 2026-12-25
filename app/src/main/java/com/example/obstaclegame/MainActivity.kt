@@ -14,14 +14,17 @@ import com.example.obstaclegame.model.CellType
 import com.example.obstaclegame.model.GameMode
 import com.example.obstaclegame.utilities.Constants
 import com.example.obstaclegame.utilities.SignalManager
+import com.example.obstaclegame.utilities.TiltDetector
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.textview.MaterialTextView
+import com.example.obstaclegame.interfaces.TiltCallback
 
 class MainActivity : AppCompatActivity() {
     private lateinit var gameManager: GameManager
 
     private var gameMode: GameMode = GameMode.SLOW
 
+    private lateinit var tiltDetector: TiltDetector
     private lateinit var main_FAB_left: FloatingActionButton
     private lateinit var main_FAB_right: FloatingActionButton
 
@@ -74,16 +77,20 @@ class MainActivity : AppCompatActivity() {
             main_IMG_hearts.size
         )
         initViews()
+        initTilt()
     }
 
     override fun onStart() {
         super.onStart()
         handler.postDelayed(gameLoop, gameMode.tick)
+        if (gameMode == GameMode.SENSORS)
+            tiltDetector.start()
     }
 
     override fun onStop() {
         super.onStop()
         handler.removeCallbacks(gameLoop)
+        tiltDetector.stop()
     }
 
     private fun findViews() {
@@ -173,6 +180,24 @@ class MainActivity : AppCompatActivity() {
             refreshUI()
         }
         refreshUI()
+    }
+
+    private fun initTilt() {
+        tiltDetector = TiltDetector(this, object : TiltCallback {
+            override fun tiltLeft() {
+                gameManager.moveLeft()
+                refreshUI()
+            }
+
+            override fun tiltRight() {
+                gameManager.moveRight()
+                refreshUI()
+            }
+        })
+        if (gameMode == GameMode.SENSORS) {
+            main_FAB_left.visibility = View.INVISIBLE
+            main_FAB_right.visibility = View.INVISIBLE
+        }
     }
 
     private fun refreshUI() {
