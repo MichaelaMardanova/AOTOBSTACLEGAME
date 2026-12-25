@@ -1,5 +1,6 @@
 package com.example.obstaclegame.logic
 
+import com.example.obstaclegame.model.CellType
 import kotlin.random.Random
 
 class GameManager(
@@ -10,11 +11,15 @@ class GameManager(
     var erenLane: Int = lanes / 2
         private set
 
-    val titans: Array<BooleanArray> = Array(rows) { BooleanArray(lanes) }
-
+    val board: Array<Array<CellType>> = Array(rows) { emptyRow() }
     var crashes: Int = 0
         private set
 
+    var blades: Int = 0
+        private set
+
+    var distance: Int = 0
+        private set
     fun moveLeft() {
         if (erenLane > 0)
             erenLane--
@@ -27,21 +32,28 @@ class GameManager(
     }
 
     fun moveTitansDown(): Boolean {
-        val crashed = titans[rows - 1][erenLane]
+        distance++
+        val crashed = board[rows - 1][erenLane] == CellType.TITAN
         if (crashed) {
             crashes++
             if (crashes == lifeCount)
                 crashes = 0
         }
+        if (board[rows - 1][erenLane] == CellType.BLADE)
+            blades++
 
         for (row in rows - 1 downTo 1) {
-            titans[row] = titans[row - 1]
+            board[row] = board[row - 1]
         }
-        titans[0] = BooleanArray(lanes)
-        titans[0][Random.nextInt(lanes)] = true
-
+        board[0] = emptyRow()
+        board[0][Random.nextInt(lanes)] = CellType.TITAN
+        val bladeLane = Random.nextInt(lanes)
+        if (board[0][bladeLane] == CellType.EMPTY)
+            board[0][bladeLane] = CellType.BLADE
         return crashed
     }
+
+    private fun emptyRow(): Array<CellType> = Array(lanes) { CellType.EMPTY }
 
 }
 

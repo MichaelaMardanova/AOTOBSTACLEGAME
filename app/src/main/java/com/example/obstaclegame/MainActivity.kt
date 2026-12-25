@@ -10,9 +10,11 @@ import androidx.appcompat.widget.AppCompatImageView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.obstaclegame.logic.GameManager
+import com.example.obstaclegame.model.CellType
 import com.example.obstaclegame.utilities.Constants
 import com.example.obstaclegame.utilities.SignalManager
 import com.google.android.material.floatingactionbutton.FloatingActionButton
+import com.google.android.material.textview.MaterialTextView
 
 class MainActivity : AppCompatActivity() {
     private lateinit var gameManager: GameManager
@@ -25,6 +27,10 @@ class MainActivity : AppCompatActivity() {
     private lateinit var main_IMG_titans: Array<Array<AppCompatImageView>>
 
     private lateinit var main_IMG_hearts: Array<AppCompatImageView>
+
+    private lateinit var main_LBL_blades: MaterialTextView
+
+    private lateinit var main_LBL_distance: MaterialTextView
 
     private val handler: Handler = Handler(Looper.getMainLooper())
 
@@ -68,6 +74,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun findViews() {
+        main_LBL_blades = findViewById(R.id.main_LBL_blades)
+        main_LBL_distance = findViewById(R.id.main_LBL_distance)
         main_FAB_left = findViewById(R.id.main_FAB_left)
         main_FAB_right = findViewById(R.id.main_FAB_right)
         main_IMG_eren = arrayOf(
@@ -161,12 +169,22 @@ class MainActivity : AppCompatActivity() {
                 else View.INVISIBLE
         }
         main_IMG_titans.forEachIndexed { row, rowImages ->
-            rowImages.forEachIndexed { lane, titan ->
-                titan.visibility =
-                    if (gameManager.titans[row][lane]) View.VISIBLE
-                    else View.INVISIBLE
+            rowImages.forEachIndexed { lane, cell ->
+                when (gameManager.board[row][lane]) {
+                    CellType.EMPTY -> cell.visibility = View.INVISIBLE
+                    CellType.TITAN -> {
+                        cell.setImageResource(R.drawable.titan)
+                        cell.visibility = View.VISIBLE
+                    }
+                    CellType.BLADE -> {
+                        cell.setImageResource(R.drawable.blade)
+                        cell.visibility = View.VISIBLE
+                    }
+                }
             }
         }
+        main_LBL_blades.text = gameManager.blades.toString()
+        main_LBL_distance.text = getString(R.string.distance, gameManager.distance)
         val heartsLeft = main_IMG_hearts.size - gameManager.crashes
         main_IMG_hearts.forEachIndexed { index, heart ->
             heart.visibility =

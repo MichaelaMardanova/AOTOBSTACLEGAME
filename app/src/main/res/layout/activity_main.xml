@@ -38,6 +38,42 @@
             app:srcCompat="@drawable/heart" />
     </androidx.appcompat.widget.LinearLayoutCompat>
 
+    <!-- ===== Counters, top left: blades collected + distance ===== -->
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:id="@+id/main_LAY_counters"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/heart_dimens"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:layout_margin="@dimen/default_margin"
+        android:gravity="center_vertical">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="@dimen/heart_dimens"
+            android:layout_height="@dimen/heart_dimens"
+            app:srcCompat="@drawable/blade" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/main_LBL_blades"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/default_margin"
+            android:textColor="@color/black"
+            android:textSize="@dimen/counter_text"
+            android:textStyle="bold"
+            tools:text="7" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/main_LBL_distance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/counter_spacing"
+            android:textColor="@color/black"
+            android:textSize="@dimen/counter_text"
+            android:textStyle="bold"
+            tools:text="120 m" />
+    </androidx.appcompat.widget.LinearLayoutCompat>
+
     <!-- ===== Left / Right buttons, bottom corners ===== -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/main_FAB_left"
