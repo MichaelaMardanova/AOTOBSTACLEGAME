@@ -40,6 +40,9 @@ class MenuActivity : AppCompatActivity() {
         menu_BTN_slow.setOnClickListener { startGame(GameMode.SLOW) }
         menu_BTN_fast.setOnClickListener { startGame(GameMode.FAST) }
         menu_BTN_sensors.setOnClickListener { startGame(GameMode.SENSORS) }
+        menu_BTN_scores.setOnClickListener {
+            startActivity(Intent(this, ScoresActivity::class.java))
+        }
     }
 
     private fun startGame(mode: GameMode) {

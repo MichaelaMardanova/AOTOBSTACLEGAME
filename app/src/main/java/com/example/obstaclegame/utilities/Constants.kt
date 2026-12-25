@@ -3,6 +3,7 @@ package com.example.obstaclegame.utilities
 object Constants {
     object Game {
         const val BLADE_POINTS: Int = 10
+        const val MAX_SCORES: Int = 10
     }
 
     object Timer {
@@ -20,6 +21,16 @@ object Constants {
 
     object Extras {
         const val GAME_MODE: String = "GAME_MODE"
+    }
+
+    object FragmentTags {
+        const val LIST: String = "LIST"
+        const val MAP: String = "MAP"
+    }
+
+    object SPKeys {
+        const val DATA_FILE: String = "DATA_FILE"
+        const val SCORES: String = "SCORES"
     }
 
     object Signals {

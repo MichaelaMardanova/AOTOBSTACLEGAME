@@ -8,4 +8,6 @@
     <dimen name="menu_margin">48dp</dimen>
     <dimen name="menu_image">140dp</dimen>
     <dimen name="menu_title_text">28sp</dimen>
+    <dimen name="score_text">18sp</dimen>
+    <dimen name="score_padding">12dp</dimen>
 </resources>

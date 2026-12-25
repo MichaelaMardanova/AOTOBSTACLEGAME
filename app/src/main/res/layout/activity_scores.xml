@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/scores"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/road"
+    android:layoutDirection="ltr"
+    android:orientation="vertical"
+    tools:context=".ScoresActivity">
+
+    <!-- Top half: the table. Bottom half: the map -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/scores_FRAME_list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/scores_FRAME_map"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</androidx.appcompat.widget.LinearLayoutCompat>

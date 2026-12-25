@@ -18,6 +18,8 @@ import com.example.obstaclegame.utilities.TiltDetector
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.textview.MaterialTextView
 import com.example.obstaclegame.interfaces.TiltCallback
+import com.example.obstaclegame.logic.ScoreManager
+import com.example.obstaclegame.model.Score
 
 class MainActivity : AppCompatActivity() {
     private lateinit var gameManager: GameManager
@@ -53,6 +55,9 @@ class MainActivity : AppCompatActivity() {
                 SignalManager.getInstance().toast(
                     getString(R.string.game_over, gameManager.score),
                     SignalManager.ToastLength.LONG
+                )
+                ScoreManager.addScore(
+                    Score("Eren", gameManager.score, System.currentTimeMillis(), null, null)
                 )
                 finish()
             } else {

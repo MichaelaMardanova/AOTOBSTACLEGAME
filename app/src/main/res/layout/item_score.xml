@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One row of the table: place, name, score, date -->
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:orientation="horizontal"
+    android:padding="@dimen/score_padding">
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/score_LBL_place"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textColor="@color/black"
+        android:textSize="@dimen/score_text"
+        android:textStyle="bold"
+        tools:text="1." />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/score_LBL_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="3"
+        android:textColor="@color/black"
+        android:textSize="@dimen/score_text"
+        tools:text="Eren" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/score_LBL_score"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="2"
+        android:textColor="@color/black"
+        android:textSize="@dimen/score_text"
+        android:textStyle="bold"
+        tools:text="120" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/score_LBL_date"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="3"
+        android:textColor="@color/black"
+        android:textSize="@dimen/score_text"
+        tools:text="25/12/2026" />
+
+</androidx.appcompat.widget.LinearLayoutCompat>

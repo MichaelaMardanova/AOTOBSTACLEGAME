@@ -10,4 +10,6 @@
     <string name="menu_fast">Buttons - fast</string>
     <string name="menu_sensors">Tilt the phone</string>
     <string name="menu_scores">High scores</string>
+    <string name="no_scores">No scores yet. Go play!</string>
+    <string name="score_place">%1$d.</string>
 </resources>
