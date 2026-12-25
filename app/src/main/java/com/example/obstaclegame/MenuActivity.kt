@@ -6,6 +6,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.obstaclegame.model.GameMode
+import com.example.obstaclegame.utilities.Constants
 import com.google.android.material.button.MaterialButton
 
 class MenuActivity : AppCompatActivity() {
@@ -35,12 +37,13 @@ class MenuActivity : AppCompatActivity() {
     }
 
     private fun initViews() {
-        menu_BTN_slow.setOnClickListener { startGame() }
-        menu_BTN_fast.setOnClickListener { startGame() }
+        menu_BTN_slow.setOnClickListener { startGame(GameMode.SLOW) }
+        menu_BTN_fast.setOnClickListener { startGame(GameMode.FAST) }
     }
 
-    private fun startGame() {
+    private fun startGame(mode: GameMode) {
         val intent = Intent(this, MainActivity::class.java)
+        intent.putExtra(Constants.Extras.GAME_MODE, mode.name)
         startActivity(intent)
     }
 }

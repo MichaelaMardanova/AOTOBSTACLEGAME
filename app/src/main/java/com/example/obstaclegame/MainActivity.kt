@@ -11,6 +11,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.obstaclegame.logic.GameManager
 import com.example.obstaclegame.model.CellType
+import com.example.obstaclegame.model.GameMode
 import com.example.obstaclegame.utilities.Constants
 import com.example.obstaclegame.utilities.SignalManager
 import com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -18,6 +19,8 @@ import com.google.android.material.textview.MaterialTextView
 
 class MainActivity : AppCompatActivity() {
     private lateinit var gameManager: GameManager
+
+    private var gameMode: GameMode = GameMode.SLOW
 
     private lateinit var main_FAB_left: FloatingActionButton
     private lateinit var main_FAB_right: FloatingActionButton
@@ -48,7 +51,7 @@ class MainActivity : AppCompatActivity() {
                 )
                 finish()
             } else {
-                handler.postDelayed(this, Constants.Timer.GAME_TICK)
+                handler.postDelayed(this, gameMode.tick)
             }        }
     }
 
@@ -61,6 +64,8 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        val modeName = intent.getStringExtra(Constants.Extras.GAME_MODE) ?: GameMode.SLOW.name
+        gameMode = GameMode.valueOf(modeName)
         findViews()
         gameManager = GameManager(
             main_IMG_eren.size,
@@ -72,7 +77,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
-        handler.postDelayed(gameLoop, Constants.Timer.GAME_TICK)
+        handler.postDelayed(gameLoop, gameMode.tick)
     }
 
     override fun onStop() {
