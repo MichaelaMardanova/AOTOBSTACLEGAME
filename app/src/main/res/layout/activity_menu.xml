@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/menu"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/road"
+    tools:context=".MenuActivity">
+
+    <!-- ===== Everything is stacked in the center of the screen ===== -->
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:layout_marginHorizontal="@dimen/menu_margin"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="@dimen/menu_image"
+            android:layout_height="@dimen/menu_image"
+            app:srcCompat="@drawable/eren" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="@dimen/default_margin"
+            android:text="@string/menu_title"
+            android:textColor="@color/black"
+            android:textSize="@dimen/menu_title_text"
+            android:textStyle="bold" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/menu_BTN_slow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/default_margin"
+            android:backgroundTint="@color/button"
+            android:text="@string/menu_slow"
+            android:textColor="@color/white"
+            android:textSize="@dimen/counter_text" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/menu_BTN_fast"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/default_margin"
+            android:backgroundTint="@color/button"
+            android:text="@string/menu_fast"
+            android:textColor="@color/white"
+            android:textSize="@dimen/counter_text" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/menu_BTN_sensors"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/default_margin"
+            android:backgroundTint="@color/button"
+            android:text="@string/menu_sensors"
+            android:textColor="@color/white"
+            android:textSize="@dimen/counter_text" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/menu_BTN_scores"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/default_margin"
+            android:backgroundTint="@color/button"
+            android:text="@string/menu_scores"
+            android:textColor="@color/white"
+            android:textSize="@dimen/counter_text" />
+    </androidx.appcompat.widget.LinearLayoutCompat>
+
+</RelativeLayout>

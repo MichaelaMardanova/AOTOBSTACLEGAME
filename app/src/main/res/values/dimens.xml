@@ -5,4 +5,7 @@
     <dimen name="cell_padding">4dp</dimen>
     <dimen name="counter_text">20sp</dimen>
     <dimen name="counter_spacing">24dp</dimen>
+    <dimen name="menu_margin">48dp</dimen>
+    <dimen name="menu_image">140dp</dimen>
+    <dimen name="menu_title_text">28sp</dimen>
 </resources>

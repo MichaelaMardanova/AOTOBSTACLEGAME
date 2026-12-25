@@ -5,4 +5,9 @@
     <string name="titan_hit">👹 Titan got you!</string>
     <string name="distance">%1$d m</string>
     <string name="game_over">Game over! Score: %1$d</string>
+    <string name="menu_title">Escape the Titans</string>
+    <string name="menu_slow">Buttons - slow</string>
+    <string name="menu_fast">Buttons - fast</string>
+    <string name="menu_sensors">Tilt the phone</string>
+    <string name="menu_scores">High scores</string>
 </resources>
