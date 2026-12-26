@@ -5,9 +5,12 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.obstaclegame.interfaces.ScoreClickedCallback
+import com.example.obstaclegame.model.Score
 import com.example.obstaclegame.ui.MapFragment
 import com.example.obstaclegame.ui.ScoreListFragment
 import com.example.obstaclegame.utilities.Constants
+import com.example.obstaclegame.utilities.SignalManager
 
 class ScoresActivity : AppCompatActivity() {
 
@@ -21,6 +24,7 @@ class ScoresActivity : AppCompatActivity() {
             insets
         }
         initFragments(savedInstanceState)
+        initScoreClick()
     }
 
     private fun initFragments(savedInstanceState: Bundle?) {
@@ -30,6 +34,27 @@ class ScoresActivity : AppCompatActivity() {
                 .add(R.id.scores_FRAME_list, ScoreListFragment(), Constants.FragmentTags.LIST)
                 .add(R.id.scores_FRAME_map, MapFragment(), Constants.FragmentTags.MAP)
                 .commitNow()
+        }
+    }
+
+    // The table and the map don't know each other - the activity connects them
+    private fun initScoreClick() {
+        val listFragment = supportFragmentManager
+            .findFragmentByTag(Constants.FragmentTags.LIST) as ScoreListFragment
+        val mapFragment = supportFragmentManager
+            .findFragmentByTag(Constants.FragmentTags.MAP) as MapFragment
+
+        listFragment.scoreClickedCallback = object : ScoreClickedCallback {
+            override fun scoreClicked(score: Score) {
+                if (score.lat != null && score.lng != null) {
+                    mapFragment.zoom(score.lat, score.lng)
+                } else {
+                    SignalManager.getInstance().toast(
+                        getString(R.string.no_location),
+                        SignalManager.ToastLength.SHORT
+                    )
+                }
+            }
         }
     }
 }

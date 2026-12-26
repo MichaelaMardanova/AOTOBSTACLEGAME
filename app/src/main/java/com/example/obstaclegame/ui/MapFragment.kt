@@ -6,8 +6,11 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.example.obstaclegame.R
+import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.SupportMapFragment
+import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.MarkerOptions
 
 class MapFragment : Fragment() {
     private var googleMap: GoogleMap? = null
@@ -30,5 +33,13 @@ class MapFragment : Fragment() {
         mapFragment.getMapAsync { map ->
             googleMap = map
         }
+    }
+
+    /** Marks the given place and moves the map to it. */
+    fun zoom(lat: Double, lng: Double) {
+        val position = LatLng(lat, lng)
+        googleMap?.clear()
+        googleMap?.addMarker(MarkerOptions().position(position))
+        googleMap?.animateCamera(CameraUpdateFactory.newLatLngZoom(position, 15f))
     }
 }
