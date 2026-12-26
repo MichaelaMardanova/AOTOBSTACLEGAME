@@ -5,6 +5,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.obstaclegame.ui.MapFragment
 import com.example.obstaclegame.ui.ScoreListFragment
 import com.example.obstaclegame.utilities.Constants
 
@@ -27,6 +28,7 @@ class ScoresActivity : AppCompatActivity() {
             supportFragmentManager
                 .beginTransaction()
                 .add(R.id.scores_FRAME_list, ScoreListFragment(), Constants.FragmentTags.LIST)
+                .add(R.id.scores_FRAME_map, MapFragment(), Constants.FragmentTags.MAP)
                 .commitNow()
         }
     }
