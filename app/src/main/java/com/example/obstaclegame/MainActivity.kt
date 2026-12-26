@@ -14,9 +14,12 @@ import com.example.obstaclegame.model.CellType
 import com.example.obstaclegame.model.GameMode
 import com.example.obstaclegame.utilities.Constants
 import com.example.obstaclegame.utilities.LocationProvider
+import com.example.obstaclegame.utilities.SharedPreferencesManager
 import com.example.obstaclegame.utilities.SignalManager
 import com.example.obstaclegame.utilities.TiltDetector
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.floatingactionbutton.FloatingActionButton
+import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textview.MaterialTextView
 import com.example.obstaclegame.interfaces.TiltCallback
 import com.example.obstaclegame.logic.ScoreManager
@@ -86,7 +89,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
-        if (gameManager.isGameOver) return // the score is already being saved
+        if (gameManager.isGameOver) return // the game ended, do not start it again
         handler.postDelayed(gameLoop, currentTick)
         if (gameMode == GameMode.SENSORS)
             tiltDetector.start()
@@ -210,18 +213,39 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun gameOver() {
-        SignalManager.getInstance().toast(
-            getString(R.string.game_over, gameManager.score),
-            SignalManager.ToastLength.LONG
-        )
         tiltDetector.stop()
         main_FAB_left.isEnabled = false
         main_FAB_right.isEnabled = false
+        askName()
+    }
+
+    private fun askName() {
+        val dialogView = layoutInflater.inflate(R.layout.dialog_name, null)
+        val name_EDT_name: TextInputEditText = dialogView.findViewById(R.id.name_EDT_name)
+        // Start with the name from the last game
+        name_EDT_name.setText(
+            SharedPreferencesManager.getInstance().getString(Constants.SPKeys.PLAYER_NAME, "")
+        )
+
+        MaterialAlertDialogBuilder(this)
+            .setTitle(getString(R.string.game_over, gameManager.score))
+            .setView(dialogView)
+            .setCancelable(false)
+            .setPositiveButton(R.string.save) { _, _ ->
+                saveScore(name_EDT_name.text.toString().trim())
+            }
+            .show()
+    }
+
+    private fun saveScore(typedName: String) {
+        SharedPreferencesManager.getInstance().putString(Constants.SPKeys.PLAYER_NAME, typedName)
+        val name = typedName.ifEmpty { getString(R.string.default_name) }
+        SignalManager.getInstance().toast(getString(R.string.saving), SignalManager.ToastLength.SHORT)
         // The location arrives later, so saving and leaving wait inside the callback
         locationProvider.getLocation { location ->
             ScoreManager.addScore(
                 Score(
-                    "Eren",
+                    name,
                     gameManager.score,
                     System.currentTimeMillis(),
                     location?.latitude,

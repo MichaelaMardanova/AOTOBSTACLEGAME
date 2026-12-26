@@ -36,6 +36,7 @@ object Constants {
     object SPKeys {
         const val DATA_FILE: String = "DATA_FILE"
         const val SCORES: String = "SCORES"
+        const val PLAYER_NAME: String = "PLAYER_NAME"
     }
 
     object Signals {
