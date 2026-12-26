@@ -19,6 +19,11 @@ object Constants {
         const val BACK_Y: Float = 8.5f
     }
 
+    object Location {
+        const val MAX_WAIT: Long = 5_000L
+        const val MAX_AGE: Long = 60_000L
+    }
+
     object Extras {
         const val GAME_MODE: String = "GAME_MODE"
     }

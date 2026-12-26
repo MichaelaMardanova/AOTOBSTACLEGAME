@@ -13,6 +13,7 @@ import com.example.obstaclegame.logic.GameManager
 import com.example.obstaclegame.model.CellType
 import com.example.obstaclegame.model.GameMode
 import com.example.obstaclegame.utilities.Constants
+import com.example.obstaclegame.utilities.LocationProvider
 import com.example.obstaclegame.utilities.SignalManager
 import com.example.obstaclegame.utilities.TiltDetector
 import com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -28,6 +29,7 @@ class MainActivity : AppCompatActivity() {
     private var currentTick: Long = Constants.Timer.SLOW_TICK
 
     private lateinit var tiltDetector: TiltDetector
+    private lateinit var locationProvider: LocationProvider
     private lateinit var main_FAB_left: FloatingActionButton
     private lateinit var main_FAB_right: FloatingActionButton
 
@@ -52,17 +54,11 @@ class MainActivity : AppCompatActivity() {
             }
             refreshUI()
             if (gameManager.isGameOver) {
-                SignalManager.getInstance().toast(
-                    getString(R.string.game_over, gameManager.score),
-                    SignalManager.ToastLength.LONG
-                )
-                ScoreManager.addScore(
-                    Score("Eren", gameManager.score, System.currentTimeMillis(), null, null)
-                )
-                finish()
+                gameOver()
             } else {
                 handler.postDelayed(this, currentTick)
-            }        }
+            }
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -83,12 +79,14 @@ class MainActivity : AppCompatActivity() {
             main_IMG_titans.size,
             main_IMG_hearts.size
         )
+        locationProvider = LocationProvider(this)
         initViews()
         initTilt()
     }
 
     override fun onStart() {
         super.onStart()
+        if (gameManager.isGameOver) return // the score is already being saved
         handler.postDelayed(gameLoop, currentTick)
         if (gameMode == GameMode.SENSORS)
             tiltDetector.start()
@@ -208,6 +206,29 @@ class MainActivity : AppCompatActivity() {
         if (gameMode == GameMode.SENSORS) {
             main_FAB_left.visibility = View.INVISIBLE
             main_FAB_right.visibility = View.INVISIBLE
+        }
+    }
+
+    private fun gameOver() {
+        SignalManager.getInstance().toast(
+            getString(R.string.game_over, gameManager.score),
+            SignalManager.ToastLength.LONG
+        )
+        tiltDetector.stop()
+        main_FAB_left.isEnabled = false
+        main_FAB_right.isEnabled = false
+        // The location arrives later, so saving and leaving wait inside the callback
+        locationProvider.getLocation { location ->
+            ScoreManager.addScore(
+                Score(
+                    "Eren",
+                    gameManager.score,
+                    System.currentTimeMillis(),
+                    location?.latitude,
+                    location?.longitude
+                )
+            )
+            finish()
         }
     }
 
