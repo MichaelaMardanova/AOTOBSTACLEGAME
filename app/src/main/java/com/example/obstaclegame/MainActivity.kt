@@ -1,6 +1,7 @@
 package com.example.obstaclegame
 
 import android.graphics.Color
+import android.location.Location
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -35,6 +36,9 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var tiltDetector: TiltDetector
     private lateinit var locationProvider: LocationProvider
+
+    // Found while playing. Used if there is no newer location at the end
+    private var startLocation: Location? = null
     private lateinit var main_FAB_left: FloatingActionButton
     private lateinit var main_FAB_right: FloatingActionButton
 
@@ -85,6 +89,7 @@ class MainActivity : AppCompatActivity() {
             main_IMG_hearts.size
         )
         locationProvider = LocationProvider(this)
+        locationProvider.getLocation(Constants.Location.START_WAIT) { startLocation = it }
         initViews()
         initTilt()
     }
@@ -244,7 +249,8 @@ class MainActivity : AppCompatActivity() {
         val name = typedName.ifEmpty { getString(R.string.default_name) }
         SignalManager.getInstance().toast(getString(R.string.saving), SignalManager.ToastLength.SHORT)
         // The location arrives later, so saving and leaving wait inside the callback
-        locationProvider.getLocation { location ->
+        locationProvider.getLocation(Constants.Location.END_WAIT) { endLocation ->
+            val location = endLocation ?: startLocation
             ScoreManager.addScore(
                 Score(
                     name,

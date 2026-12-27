@@ -20,7 +20,8 @@ object Constants {
     }
 
     object Location {
-        const val MAX_WAIT: Long = 5_000L
+        const val START_WAIT: Long = 60_000L
+        const val END_WAIT: Long = 8_000L
         const val MAX_AGE: Long = 60_000L
     }
 

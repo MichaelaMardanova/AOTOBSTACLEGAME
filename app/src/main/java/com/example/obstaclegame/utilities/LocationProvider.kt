@@ -24,7 +24,7 @@ class LocationProvider(context: Context) {
 
     /** The answer comes later, through onResult. null = the location is unknown. */
     @SuppressLint("MissingPermission") // checked in the first line
-    fun getLocation(onResult: (Location?) -> Unit) {
+    fun getLocation(maxWait: Long, onResult: (Location?) -> Unit) {
         if (!hasPermission()) {
             onResult(null)
             return
@@ -32,7 +32,7 @@ class LocationProvider(context: Context) {
         val request = CurrentLocationRequest.Builder()
             .setPriority(Priority.PRIORITY_HIGH_ACCURACY) // GPS when possible
             .setMaxUpdateAgeMillis(Constants.Location.MAX_AGE)
-            .setDurationMillis(Constants.Location.MAX_WAIT)
+            .setDurationMillis(maxWait)
             .build()
         client.getCurrentLocation(request, null)
             .addOnSuccessListener { location -> onResult(location) }
