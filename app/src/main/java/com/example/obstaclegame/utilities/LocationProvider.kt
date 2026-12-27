@@ -30,7 +30,7 @@ class LocationProvider(context: Context) {
             return
         }
         val request = CurrentLocationRequest.Builder()
-            .setPriority(Priority.PRIORITY_BALANCED_POWER_ACCURACY)
+            .setPriority(Priority.PRIORITY_HIGH_ACCURACY) // GPS when possible
             .setMaxUpdateAgeMillis(Constants.Location.MAX_AGE)
             .setDurationMillis(Constants.Location.MAX_WAIT)
             .build()
