@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">AOTOBSTACLEGAME</string>
+    <string name="app_name">Attack on Titans</string>
     <string name="left">Move left</string>
     <string name="right">Move right</string>
     <string name="titan_hit">👹 Titan got you!</string>
@@ -9,7 +9,7 @@
     <string name="default_name">Eren</string>
     <string name="save">Save</string>
     <string name="saving">Saving…</string>
-    <string name="menu_title">Escape the Titans</string>
+    <string name="menu_title">Attack on\nTitans</string>
     <string name="menu_slow">Buttons - slow</string>
     <string name="menu_fast">Buttons - fast</string>
     <string name="menu_sensors">Tilt the phone</string>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The wall in the app icon -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <path
+        android:fillColor="#8C7467"
+        android:pathData="M0,70V63h6v7h8V63h12v7h8V63h12v7h16V63h12v7h8V63h12v7h8V63h6V108H0z" />
+
+    <path
+        android:pathData="M0,72h108M0,81h108M0,90h108M18,72v9M36,72v9M54,72v9M72,72v9M90,72v9M27,81v9M45,81v9M63,81v9M81,81v9M36,90v9M54,90v9M72,90v9"
+        android:strokeWidth="1.4"
+        android:strokeColor="#4A3A38" />
+</vector>

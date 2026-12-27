@@ -13,7 +13,7 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:text="@string/menu_scores"
-        android:textColor="@color/black"
+        android:textColor="@color/text_light"
         android:textSize="@dimen/menu_title_text"
         android:textStyle="bold" />
 
@@ -24,12 +24,14 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:text="@string/no_scores"
-        android:textColor="@color/black"
+        android:textColor="@color/text_light"
         android:textSize="@dimen/counter_text"
         android:visibility="gone" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/scoreList_RV_scores"
+        android:background="@drawable/bg_panel"
+        android:layout_marginTop="@dimen/default_margin"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"

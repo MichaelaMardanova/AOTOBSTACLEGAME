@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/road"
+    android:background="@color/sky_top"
     android:layoutDirection="ltr"
     tools:context=".MainActivity">
 
@@ -58,7 +58,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/default_margin"
-            android:textColor="@color/black"
+            android:textColor="@color/text_light"
             android:textSize="@dimen/counter_text"
             android:textStyle="bold"
             tools:text="7" />
@@ -68,7 +68,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/counter_spacing"
-            android:textColor="@color/black"
+            android:textColor="@color/text_light"
             android:textSize="@dimen/counter_text"
             android:textStyle="bold"
             tools:text="120 m" />
@@ -105,6 +105,7 @@
          the Android Studio preview, so we can see them while designing. -->
     <androidx.appcompat.widget.LinearLayoutCompat
         android:id="@+id/main_LAY_road"
+        android:background="@drawable/bg_field"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/main_LAY_hearts"

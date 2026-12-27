@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The big stone wall of the menu -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="360dp"
+    android:height="520dp"
+    android:viewportWidth="360"
+    android:viewportHeight="520">
+
+    <!-- The wall itself, with teeth at the top -->
+    <path android:pathData="M0,16V0h24v16h16V0h24v16h16V0h24v16h16V0h24v16h16V0h24v16h16V0h24v16h16V0h24v16h16V0h24v16h16V0h24v16h16V520H0z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="0"
+                android:endY="520"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#C49A78" android:offset="0" />
+                <item android:color="#8C7467" android:offset="0.35" />
+                <item android:color="#55474A" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Some stones are lighter, some are darker -->
+    <path
+        android:fillColor="#1FFFFFFF"
+        android:pathData="M32,30h56v24h-56zM272,30h56v24h-56zM212,86h56v24h-56zM332,86h56v24h-56zM182,114h56v24h-56zM242,114h56v24h-56zM362,114h56v24h-56zM2,170h56v24h-56zM122,170h56v24h-56zM362,170h56v24h-56zM32,198h56v24h-56zM32,254h56v24h-56zM362,282h56v24h-56zM2,338h56v24h-56zM32,366h56v24h-56zM182,394h56v24h-56zM92,422h56v24h-56zM272,422h56v24h-56zM32,478h56v24h-56zM92,478h56v24h-56zM2,506h56v24h-56zM122,506h56v24h-56zM362,506h56v24h-56z" />
+    <path
+        android:fillColor="#24000000"
+        android:pathData="M152,30h56v24h-56zM332,30h56v24h-56zM182,58h56v24h-56zM242,58h56v24h-56zM2,114h56v24h-56zM212,198h56v24h-56zM122,226h56v24h-56zM242,226h56v24h-56zM32,310h56v24h-56zM182,338h56v24h-56zM302,338h56v24h-56zM302,394h56v24h-56zM362,394h56v24h-56zM212,422h56v24h-56zM182,506h56v24h-56zM242,506h56v24h-56z" />
+
+    <!-- The lines between the stones -->
+    <path
+        android:pathData="M0,28h360M30,28v28M90,28v28M150,28v28M210,28v28M270,28v28M330,28v28M0,56h360M0,56v28M60,56v28M120,56v28M180,56v28M240,56v28M300,56v28M360,56v28M0,84h360M30,84v28M90,84v28M150,84v28M210,84v28M270,84v28M330,84v28M0,112h360M0,112v28M60,112v28M120,112v28M180,112v28M240,112v28M300,112v28M360,112v28M0,140h360M30,140v28M90,140v28M150,140v28M210,140v28M270,140v28M330,140v28M0,168h360M0,168v28M60,168v28M120,168v28M180,168v28M240,168v28M300,168v28M360,168v28M0,196h360M30,196v28M90,196v28M150,196v28M210,196v28M270,196v28M330,196v28M0,224h360M0,224v28M60,224v28M120,224v28M180,224v28M240,224v28M300,224v28M360,224v28M0,252h360M30,252v28M90,252v28M150,252v28M210,252v28M270,252v28M330,252v28M0,280h360M0,280v28M60,280v28M120,280v28M180,280v28M240,280v28M300,280v28M360,280v28M0,308h360M30,308v28M90,308v28M150,308v28M210,308v28M270,308v28M330,308v28M0,336h360M0,336v28M60,336v28M120,336v28M180,336v28M240,336v28M300,336v28M360,336v28M0,364h360M30,364v28M90,364v28M150,364v28M210,364v28M270,364v28M330,364v28M0,392h360M0,392v28M60,392v28M120,392v28M180,392v28M240,392v28M300,392v28M360,392v28M0,420h360M30,420v28M90,420v28M150,420v28M210,420v28M270,420v28M330,420v28M0,448h360M0,448v28M60,448v28M120,448v28M180,448v28M240,448v28M300,448v28M360,448v28M0,476h360M30,476v28M90,476v28M150,476v28M210,476v28M270,476v28M330,476v28M0,504h360M0,504v28M60,504v28M120,504v28M180,504v28M240,504v28M300,504v28M360,504v28"
+        android:strokeWidth="1.6"
+        android:strokeColor="#59302428" />
+
+    <!-- Ledge under the teeth -->
+    <path
+        android:fillColor="#66302428"
+        android:pathData="M0,26h360v5h-360z" />
+</vector>

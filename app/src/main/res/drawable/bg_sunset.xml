@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sunset sky: dark purple at the top, orange at the bottom -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="270"
+        android:centerColor="@color/sky_middle"
+        android:centerY="0.3"
+        android:endColor="@color/sky_bottom"
+        android:startColor="@color/sky_top" />
+</shape>

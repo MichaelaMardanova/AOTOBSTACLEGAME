@@ -2,6 +2,18 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="road">#FFF5F5F5</color>
-    <color name="button">#FFE91E63</color>
+
+    <!-- Sunset sky -->
+    <color name="sky_top">#FF2B1B3D</color>
+    <color name="sky_middle">#FFB5403A</color>
+    <color name="sky_bottom">#FFF6A04D</color>
+
+    <!-- Buttons and texts -->
+    <color name="button">#FF2F5D43</color>
+    <color name="button_scores">#FF7A4A21</color>
+    <color name="text_light">#FFFFF3DC</color>
+    <color name="text_dark">#FF33241F</color>
+    <color name="panel">#99000000</color>
+    <color name="dialog">#FFFFF3DC</color>
+    <color name="gold">#FFE0B25C</color>
 </resources>
